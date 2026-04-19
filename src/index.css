@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@layer base {
+  body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    @apply bg-[#0A0A0A] text-white antialiased selection:bg-[#D4FF00]/30 selection:text-[#D4FF00];
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-[#0A0A0A]/80 border border-white/20 backdrop-blur-xl;
+  }
+  .outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
+  }
+  .accent-text {
+    color: #D4FF00;
+    font-style: italic;
+    -webkit-text-stroke: 0;
+  }
+  .circle-button {
+    @apply w-[120px] h-[120px] rounded-full border border-white/20 flex flex-col items-center justify-center text-[12px] uppercase tracking-[1px] hover:text-[#D4FF00] hover:border-[#D4FF00] transition-colors cursor-pointer bg-transparent;
+  }
+  .vertical-text {
+    writing-mode: vertical-rl;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
